@@ -1,155 +1,109 @@
-# Leveraging Social Determinants of Health (SDOH) Analytics to Address Healthcare Disparities
+# HealthLink Analytics: Healthcare Equity and Social Determinants in The Gambia
 
----
+A healthcare equity analysis for HealthLink Analytics, integrating demographic, geographic, social, and health data for 5,000 individuals across seven supplied area labels in The Gambia. The project focuses on admission and preventive-care patterns, with careful limits on what descriptive data can and cannot prove.
 
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Business Introduction](#business-introduction)
-- [Business Problem](#business-problem)
-- [Rationale for the Project](#rationale-for-the-project)
-- [Aim of Project](#aim-of-project)
-- [Project Objectives](#project-objectives)
-- [Data Sources](#data-sources)
-- [Tools Used](#tools-used)
-- [Data Cleaning & Preparation](#data-cleaning--preparation)
-- [Exploratory Data Analysis](#exploratory-data-analysis)
-- [Data Analysis](#data-analysis)
-- [Results / Findings](#results--findings)
-- [Recommendations](#recommendations)
-- [Limitations](#limitations)
-- [References](#references)
+## Business problem
 
----
+HealthLink needed a joined, trustworthy view of hospital admissions and preventive-care use alongside social determinants such as housing stability, literacy, and transport access, so equity discussions could start from consistent denominators rather than fragmented extracts.
 
-## Project Overview
-This project integrates **Social Determinants of Health (SDOH)** analytics to identify and address healthcare disparities in underserved communities.  
-Using demographic, geographic, social, and clinical data, interactive dashboards were built to monitor health outcomes, hospital admissions, and chronic disease prevalence in real time.
+## Data and grain
 
----
+- **Individuals:** 5,000
+- **Area labels:** seven supplied labels
+- **Observation period:** unspecified in the source data
+- **Sources:** four datasets joined one-to-one at individual level
 
-## Business Introduction
-**HealthLink Analytics** is a healthcare data solutions provider specializing in integrating clinical and socioeconomic data to improve health outcomes.  
-Their mission is to enable stakeholders to allocate resources efficiently, improve preventive care, and reduce hospital readmissions, especially in underserved populations.
+After cleaning duplicates and an embedded header row and normalizing labels, the four sources joined one-to-one with no unmatched IDs.
 
----
+## Tools
 
-## Business Problem
-HealthLink Analytics faces challenges including:
-- Fragmented datasets preventing holistic insights  
-- Manual data workflows causing delays and errors  
-- Lack of real-time visibility into emerging health issues  
-- Limited geospatial insights for resource targeting  
-- Collaboration gaps among stakeholders  
+- **Power BI:** equity dashboards with area and determinant breakdowns
+- **Power Query:** source cleaning, label normalization, and join preparation
+- **DAX:** admission, preventive-use, and multiple-admission measures
+- **Power Automate:** refresh and alert workflow design
+- **Excel:** analysis workbook and reconciliation checks
 
-**Consequences:** Rising readmissions, poor preventive care, inefficient resource allocation, and low community health equity.
+## Method and definitions
 
----
+- Cleaned and normalized each source before joining, then verified one-to-one matching with no unmatched IDs.
+- Defined admission rate, preventive use, and multiple admissions as shares of the 5,000 individuals.
+- Built disadvantage proxies for nonstable housing, low literacy, and poor transport access.
+- Ran exploratory chi-square tests across 12 factors and two outcomes, with Holm adjustment for multiple comparisons.
+- Kept the dashboard to aggregated counts only, with no person-level identifiers.
 
-## Rationale for the Project
-The project addresses healthcare disparities by:
-- Promoting equitable resource allocation  
-- Automating workflows to reduce errors and delays  
-- Enabling data-driven interventions  
-- Improving decision-making for policymakers and healthcare providers  
-- Enhancing community health outcomes and stakeholder collaboration  
+## Key findings
 
----
+| Measure | Result | Denominator / definition |
+| --- | ---: | --- |
+| Individuals | 5,000 | Joined records |
+| Admission rate | 3,139 / 5,000 = 62.78% | Individuals admitted |
+| Preventive use | 85.88% | Individuals using preventive care |
+| Multiple admissions | 26.48% | Individuals with repeat admissions |
+| Nonstable housing proxy | 40.78% | Share of individuals |
+| Low literacy | 40.68% | Share of individuals |
+| Poor transport access | 34.04% | Share of individuals |
+| Highest area admission rate | Basse, 65.84% | Within-area share |
+| Lowest area preventive use | Kerewan, 82.61% | Within-area share |
+| Preventive use, poor transport | 85.96% | Versus 86.47% with good transport |
 
-## Aim of Project
-Develop a centralized, automated **SDOH analytics system** for real-time monitoring of healthcare disparities, empowering stakeholders to take proactive measures, allocate resources efficiently, and improve overall health equity.
+- Admission and preventive-use patterns vary by area, with Basse highest on admissions at 65.84% and Kerewan lowest on preventive use at 82.61%.
+- Preventive use is similar for poor transport, 85.96%, and good transport, 86.47%, so transport access should not be assumed to drive preventive use in this data.
+- Preventive use rises modestly with education, from 84.39% with no education to 87.39% with secondary education, a descriptive difference only.
+- Exploratory chi-square tests found no unadjusted p-value below 0.05 across 12 factors and two outcomes, and Holm-adjusted values were all 1.00. The data does not support determinant-level causal claims.
 
----
+## Dashboard
 
-## Project Objectives
-- Integrate fragmented demographic, geographic, social, and health datasets  
-- Automate data workflows for faster and reliable insights  
-- Build interactive Power BI dashboards with geospatial and trend analysis  
-- Monitor key health equity indicators dynamically  
-- Foster stakeholder collaboration through shared platforms and automated alerts  
+![HealthLink dashboard, healthcare overview](HealthLink_Dashboard_Updated.png)
 
----
-
-## Data Sources
-- **Demographic Data:** Age, gender, ethnicity  
-- **Geographic Data:** Districts, urban/rural status, transport access, coordinates  
-- **Health Indicators:** Hospital admission, preventive care visits, chronic disease rates  
-- **Social Factors:** Employment, education, housing stability, health literacy  
-
----
-
-## Tools Used
-- **Excel Online:** Data extraction, cleaning, and transformation  
-- **Power BI:** Dashboard creation, geospatial visualization, trend analysis  
-- **Power BI Service:** Automated dashboard refreshes and notifications  
-- **Power Automate:** Real-time syncing, stakeholder alerts, and workflow automation  
-
----
-
-## Data Cleaning & Preparation
-- Unifying datasets from multiple sources  
-- Handling missing values and inconsistencies  
-- Creating calculated fields for metrics (admission rates, disease prevalence)  
-- Preparing geospatial data for mapping  
-
----
-
-## Exploratory Data Analysis
-- Examined population demographics and chronic disease prevalence  
-- Visualized hospital admissions by region  
-- Analyzed correlation of social determinants with disease outcomes  
-- Identified high-risk populations based on income, education, and access to care  
-
----
-
-## Data Analysis
-- Aggregated hospital admissions, preventive care visits, and chronic disease rates  
-- Mapped disease prevalence across regions using geospatial visualization  
-- Linked social determinants with health outcomes using Power BI metrics  
-- Tracked trends over time to identify areas needing intervention  
-
----
-
-## Results / Findings
-
-### HealthLink Overview
-**Healthlink Overview Dashboard:** 
-![Healthlink Overview Dashboard](https://github.com/WittyJerry/Leveraging-Social-Determinants-of-Health-SDOH-Analytics-to-Address-Healthcare-Disparities/blob/main/Healthlink%20Dashboard%201.png)
-- Population: **5,005** across 7 regions  
-- Chronic disease prevalence highest in **Banjul, Kanifing, Brikama**  
-- Health literacy lowest in **Brikama and Kanifing**  
-- Income distribution: **38% low, 43% moderate, 19% high**  
-
-### Social Determinants of Health
-**Social Determinants of Health dashboard:**
-![Social Determinants of Health dashboard](https://github.com/WittyJerry/Leveraging-Social-Determinants-of-Health-SDOH-Analytics-to-Address-Healthcare-Disparities/blob/main/Healthlink%20Dashboard%202.png)
-- Admission Rate: **62.8%**, Readmission Rate: **26.5%**  
-- Severe disease prevalence > **75%** across all regions  
-- Strong links between low income, low education, lack of preventive care, and high disease prevalence  
-
-### Hospital & Transport Insights
-- Poor transport access correlated with higher disease rates  
-- Top diseases: **Malaria, HIV/AIDS, Tuberculosis, Diabetes**  
-
----
+The Power BI dashboards present admission, preventive-use, and determinant patterns by area using aggregated counts only. The area map is a labelled schematic, not validated GIS.
 
 ## Recommendations
-- Launch health literacy campaigns in **Brikama, Basse, and Kanifing**  
-- Deploy mobile clinics in high-risk, low-income regions with poor transport  
-- Implement predictive analytics using historical SDOH and admission data  
-- Automate digital forms to capture 100% of data and trigger real-time alerts  
 
----
+1. Confirm the observation period, area definitions, and disease-label semantics with data owners before any external reporting.
+2. Prioritize Basse admission review and Kerewan preventive-use outreach as descriptive starting points, paired with local service context.
+3. Collect the missing area coverage and stronger determinant measures before testing equity interventions.
+4. Keep reporting aggregated, with small-group suppression, given the sensitivity of health data.
 
-## Limitations
-- Some datasets may have reporting gaps or delayed updates  
-- Social determinants data may not capture all contextual factors  
-- Geospatial resolution limited to district-level, not household-level  
-- Dashboards dependent on continuous data quality and stakeholder engagement  
+## Limitations and what was not claimed
 
----
+- Descriptive only: no causal claims and no population-prevalence claims.
+- Disease labels describe category mix in the data, not clinical prevalence.
+- Seven labels match seven of eight official local government areas; the missing area, Kuntaur, is absent, not zero.
+- Observation period is unspecified, so rates are not annual or seasonal.
+- The map is schematic and must not be read as validated geography.
 
-## References
-- Excel Online documentation  
-- Power BI and Power Automate documentation  
-- Public health research on SDOH and healthcare disparities  
-- Health equity case studies  
+## Definitions used
+
+| Term | Definition in this project |
+| --- | --- |
+| Admission rate | Individuals admitted, divided by all 5,000 individuals |
+| Preventive use | Individuals recorded as using preventive care, divided by all individuals |
+| Multiple admissions | Individuals with more than one admission, divided by all individuals |
+| Disadvantage proxies | Nonstable housing, low literacy, and poor transport indicators |
+| Area label | Supplied geography label; seven labels, one official area missing |
+
+## Data-quality checks
+
+- Duplicate and embedded-header removal in each source before joining.
+- Label normalization, for example variant gender labels standardized to Female.
+- One-to-one join verification across four sources with no unmatched IDs.
+- Denominator checks for every rate at overall and area level.
+- Multiple-comparison adjustment using the Holm method across exploratory tests.
+
+## Deliverables
+
+- Power BI equity dashboards using aggregated counts only.
+- Power Query cleaning and join logic with DAX measures.
+- Power Automate refresh and alert workflow design.
+- Excel analysis workbook, data dictionary, and business insights report.
+
+## How to read these results
+
+Read area and determinant differences as descriptive patterns that need local context and better coverage before intervention design. The absence of significant associations after correction is itself a finding: it prevents overstated determinant claims on this data.
+
+## About the analyst
+
+Jerry Olatoyan is a Calgary-based Data Analyst working in business intelligence, data quality, and CRM data operations.
+
+- Portfolio: https://muse.ai/s/portfolio-site-draft-xyy6xsxt8xqsxwxdxe/JoCuYwDDkEH7FG0NFGWdayDLFXtpympDScpN1r6nqTI
+- LinkedIn: https://www.linkedin.com/in/jerry-olatoyan/
