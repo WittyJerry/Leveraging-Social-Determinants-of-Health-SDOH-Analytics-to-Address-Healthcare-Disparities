@@ -53,7 +53,9 @@ After cleaning duplicates and an embedded header row and normalizing labels, the
 
 ## Dashboard
 
-![HealthLink dashboard, healthcare overview](HealthLink_Dashboard_Updated.png)
+![HealthLink dashboard view 1, healthcare overview](HealthLink_View_1_Updated.png)
+
+![HealthLink dashboard view 2, social factors and service use](HealthLink_View_2_Updated.png)
 
 The Power BI dashboards present admission, preventive-use, and determinant patterns by area using aggregated counts only. The area map is a labelled schematic, not validated GIS.
 
